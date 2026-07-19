@@ -1,0 +1,276 @@
+{
+  "name": "leetshelf",
+  "displayName": "LeetShelf",
+  "description": "在 VS Code 中用自定义文件夹整理 LeetCode 题目，并完成本地编码、运行、提交、题解阅读和远程笔记同步。",
+  "version": "0.5.9",
+  "publisher": "local",
+  "author": "luochenliang.1",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://coding.jd.com/luochenliang.1/LeetShelf",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@coding.jd.com/luochenliang.1/LeetShelf.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "leetcode",
+    "algorithms",
+    "folders",
+    "practice",
+    "刷题",
+    "题解"
+  ],
+  "activationEvents": [
+    "onView:leetshelf.explorer"
+  ],
+  "extensionPack": [
+    "redhat.java"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "leetshelf",
+          "title": "LeetShelf",
+          "icon": "resources/leetshelf.svg"
+        }
+      ]
+    },
+    "views": {
+      "leetshelf": [
+        {
+          "id": "leetshelf.explorer",
+          "name": "题目目录"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "leetshelf.explorer",
+        "contents": "创建自己的 LeetCode 题架。\n[添加题目](command:leetshelf.addProblem) · [新建文件夹](command:leetshelf.createFolder)\n[登录 LeetCode](command:leetshelf.login) · [同步账号](command:leetshelf.sync)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "leetshelf.formatSolution",
+        "title": "LeetShelf: 格式化当前解法",
+        "icon": "$(wand)"
+      },
+      {
+        "command": "leetshelf.resetSolution",
+        "title": "LeetShelf: 还原默认模板",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "leetshelf.createFolder",
+        "title": "LeetShelf: 新建文件夹",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "leetshelf.renameFolder",
+        "title": "LeetShelf: 重命名文件夹",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "leetshelf.deleteFolder",
+        "title": "LeetShelf: 删除文件夹",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "leetshelf.addProblem",
+        "title": "LeetShelf: 从 URL 添加题目",
+        "icon": "$(add)"
+      },
+      {
+        "command": "leetshelf.addToFolder",
+        "title": "LeetShelf: 添加到文件夹"
+      },
+      {
+        "command": "leetshelf.removeFromFolder",
+        "title": "LeetShelf: 从当前文件夹移除"
+      },
+      {
+        "command": "leetshelf.openProblem",
+        "title": "LeetShelf: 打开题目工作台",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "leetshelf.openInBrowser",
+        "title": "LeetShelf: 在浏览器打开原题",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "leetshelf.createSolution",
+        "title": "LeetShelf: 创建解法文件",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "leetshelf.login",
+        "title": "LeetShelf: 登录 LeetCode",
+        "icon": "$(account)"
+      },
+      {
+        "command": "leetshelf.logout",
+        "title": "LeetShelf: 退出 LeetCode 登录"
+      },
+      {
+        "command": "leetshelf.sync",
+        "title": "LeetShelf: 同步账号",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "leetshelf.exportData",
+        "title": "LeetShelf: 导出数据"
+      },
+      {
+        "command": "leetshelf.importData",
+        "title": "LeetShelf: 导入数据"
+      },
+      {
+        "command": "leetshelf.refresh",
+        "title": "LeetShelf: 刷新",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "leetshelf.formatSolution",
+          "when": "leetshelf.solutionEditor",
+          "group": "navigation@1"
+        },
+        {
+          "command": "leetshelf.resetSolution",
+          "when": "leetshelf.solutionEditor",
+          "group": "navigation@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "leetshelf.addProblem",
+          "when": "view == leetshelf.explorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "leetshelf.createFolder",
+          "when": "view == leetshelf.explorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "leetshelf.sync",
+          "when": "view == leetshelf.explorer",
+          "group": "navigation@3"
+        },
+        {
+          "command": "leetshelf.refresh",
+          "when": "view == leetshelf.explorer",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "leetshelf.createFolder",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.folder",
+          "group": "inline@1"
+        },
+        {
+          "command": "leetshelf.renameFolder",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.folder",
+          "group": "folder@1"
+        },
+        {
+          "command": "leetshelf.deleteFolder",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.folder",
+          "group": "folder@2"
+        },
+        {
+          "command": "leetshelf.openProblem",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.problem",
+          "group": "inline@1"
+        },
+        {
+          "command": "leetshelf.createSolution",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.problem",
+          "group": "problem@1"
+        },
+        {
+          "command": "leetshelf.openInBrowser",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.problem",
+          "group": "problem@2"
+        },
+        {
+          "command": "leetshelf.addToFolder",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.problem",
+          "group": "problem@3"
+        },
+        {
+          "command": "leetshelf.removeFromFolder",
+          "when": "view == leetshelf.explorer && viewItem == leetshelf.problem",
+          "group": "problem@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LeetShelf",
+      "properties": {
+        "leetshelf.solutionRoot": {
+          "type": "string",
+          "default": "~/leetcode",
+          "description": "解法目录。默认使用全局 ~/leetcode；相对路径也会从用户主目录解析，不会写入当前工作区。"
+        },
+        "leetshelf.defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "typescript",
+            "javascript",
+            "python3",
+            "java",
+            "cpp",
+            "c",
+            "go",
+            "rust"
+          ],
+          "default": "java",
+          "description": "题目工作台语言选择器的默认语言。"
+        },
+        "leetshelf.requestDelayMs": {
+          "type": "number",
+          "default": 300,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "分页同步 LeetCode 时每次请求之间的间隔。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "package": "npm run clean && npm run compile && vsce package --no-rewrite-relative-links --allow-missing-repository",
+    "verify": "npm test && npm run package"
+  },
+  "dependencies": {
+    "katex": "^0.16.47",
+    "marked": "^15.0.7",
+    "marked-katex-extension": "^5.1.10",
+    "prettier": "^3.9.5",
+    "prettier-plugin-java": "^2.10.2"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
